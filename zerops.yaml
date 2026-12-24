@@ -11,3 +11,32 @@ zerops:
         - port: 3000
           httpSupport: true
       start: npm start
+
+  # Development in Mate: each branch runs in one container of the dev pool.
+  - setup: webpool
+    build:
+      base: ubuntu/nodejs@22
+    run:
+      base: ubuntu/nodejs@22
+      ports:
+        - port: 4001
+          httpSupport: true
+        - port: 4002
+          httpSupport: true
+        - port: 4003
+          httpSupport: true
+        - port: 4004
+          httpSupport: true
+        - port: 4005
+          httpSupport: true
+        - port: 4006
+          httpSupport: true
+        - port: 4007
+          httpSupport: true
+        - port: 4008
+          httpSupport: true
+        - port: 4009
+          httpSupport: true
+        - port: 4010
+          httpSupport: true
+      start: zcp-devsup run
